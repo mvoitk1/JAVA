@@ -23,10 +23,6 @@ public class EqualityTests {
         assertThat(new Point(1, 1), not(equalTo(null)));
 
         assertThat(new Point(1, 1), not(equalTo(1)));
-
-        assertThat(new Point(null, null), not(equalTo(new Point(1, 1))));
-
-        assertThat(new Point(1, 1), not(equalTo(new Point(null, null))));
     }
 
 

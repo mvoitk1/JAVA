@@ -2,10 +2,10 @@ package oo.hide;
 
 public class Counter {
 
-    public Counter(Integer start, Integer step) {
+    public Counter(int start, int step) {
     }
 
-    public Integer nextValue() {
-        return null;
+    public int nextValue() {
+        return 0;
     }
 }

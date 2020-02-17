@@ -2,25 +2,29 @@ package oo.hide;
 
 public class PointSet {
 
-    public PointSet(Integer initialCapacity) {
+    public PointSet(int capacity) {
     }
 
     public PointSet() {
+        this(10);
     }
 
     public void add(Point point) {
     }
 
-    public Integer size() {
-        return null;
+    public int size() {
+        return 0;
     }
 
-    public boolean contains(Point p) {
+    public boolean contains(Point point) {
         return false;
     }
 
-    @Override
-    public String toString() {
+    public PointSet subtract(PointSet other) {
+        return null;
+    }
+
+    public PointSet intersect(PointSet other) {
         return null;
     }
 }

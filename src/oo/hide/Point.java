@@ -2,10 +2,10 @@ package oo.hide;
 
 public class Point {
 
-    private Integer x;
-    private Integer y;
+    private int x;
+    private int y;
 
-    public Point(Integer x, Integer y) {
+    public Point(int x, int y) {
         this.x = x;
         this.y = y;
     }
