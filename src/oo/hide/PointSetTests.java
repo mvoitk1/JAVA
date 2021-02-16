@@ -100,8 +100,7 @@ public class PointSetTests {
 
         Field[] fields = set.getClass().getDeclaredFields();
 
-        List<Field> integerArrayFields = Arrays.asList(fields)
-                .stream()
+        List<Field> integerArrayFields = Arrays.stream(fields)
                 .filter(field -> field.getType().equals(Point[].class))
                 .collect(Collectors.toList());
 
@@ -113,8 +112,7 @@ public class PointSetTests {
             fail("PointSet should have just one field of type Point[]");
         }
 
-        integerArrayFields.stream()
-                .forEach(field -> field.setAccessible(true));
+        integerArrayFields.get(0).setAccessible(true);
 
         try {
             return (Point[]) integerArrayFields.get(0).get(set);
