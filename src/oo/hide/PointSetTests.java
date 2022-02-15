@@ -5,7 +5,6 @@ import org.junit.Test;
 import java.lang.reflect.Field;
 import java.util.Arrays;
 import java.util.List;
-import java.util.stream.Collectors;
 
 import static junit.framework.TestCase.assertTrue;
 import static org.junit.Assert.assertFalse;
@@ -96,13 +95,15 @@ public class PointSetTests {
         return set;
     }
 
+    @SuppressWarnings("PMD")
     private Point[] getInternalArray(PointSet set) {
 
         Field[] fields = set.getClass().getDeclaredFields();
 
         List<Field> integerArrayFields = Arrays.stream(fields)
-                .filter(field -> field.getType().equals(Point[].class))
-                .collect(Collectors.toList());
+                .filter(field -> field.getType()
+                        .equals(Point[].class))
+                .toList();
 
         if (integerArrayFields.isEmpty()) {
             fail("PointSet should have a field of type Point[]");
