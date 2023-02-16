@@ -6,33 +6,62 @@ import java.lang.reflect.Field;
 import java.util.Arrays;
 import java.util.List;
 
-import static junit.framework.TestCase.assertTrue;
-import static org.junit.Assert.assertFalse;
 import static org.hamcrest.MatcherAssert.assertThat;
-import static org.hamcrest.Matchers.*;
-import static org.junit.Assert.fail;
+import static org.hamcrest.Matchers.is;
+import static org.hamcrest.Matchers.not;
+import static org.junit.Assert.*;
 
 public class PointSetTests {
 
     @Test
-    public void pointSetKeepsTrackOfPoints() {
+    public void hasStringRepresentation() {
         PointSet set = new PointSet();
 
         set.add(new Point(1, 1));
         set.add(new Point(2, 1));
         set.add(new Point(1, 2));
 
-        assertThat(set.size(), is(3));
+        assertThat(set.toString(), is("(1, 1), (2, 1), (1, 2)"));
+    }
+
+    @Test
+    public void keepsTrackOfTheSize() {
+        PointSet set = new PointSet();
+
+        assertThat(set.size(), is(0));
+
+        set.add(new Point(1, 1));
+
+        assertThat(set.size(), is(1));
 
         set.add(new Point(2, 1));
 
-        assertThat(set.size(), is(3));
+        assertThat(set.size(), is(2));
+    }
+
+    @Test
+    public void tellsWhetherSetContainsAPoint() {
+        PointSet set = new PointSet();
+
+        set.add(new Point(1, 1));
+        set.add(new Point(1, 2));
 
         assertTrue(set.contains(new Point(1, 1)));
         assertTrue(set.contains(new Point(1, 2)));
         assertFalse(set.contains(new Point(1, 3)));
+    }
 
-        assertThat(set.toString(), is("(1, 1), (2, 1), (1, 2)"));
+    @Test
+    public void doesNotStoreDuplicatePoints() {
+        PointSet set = new PointSet();
+
+        set.add(new Point(1, 1));
+
+        assertThat(set.toString(), is("(1, 1)"));
+
+        set.add(new Point(1, 1));
+
+        assertThat(set.toString(), is("(1, 1)"));
     }
 
     @Test

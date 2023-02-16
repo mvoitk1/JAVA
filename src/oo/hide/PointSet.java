@@ -27,4 +27,7 @@ public class PointSet {
     public PointSet intersect(PointSet other) {
         return null;
     }
+
+    public void remove(Point point) {
+    }
 }
