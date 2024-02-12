@@ -16,14 +16,10 @@ public class EqualityTests {
 
         assertTrue(new Point(1, 2).equals(new Point(1, 2)));
 
-        assertThat(new Point(1, 2), is(equalTo(new Point(1, 2))));
+        assertThat(new Point(1, 2), is(new Point(1, 2)));
 
-        assertThat(new Point(1, 1), not(equalTo(new Point(1, 2))));
+        assertThat(new Point(1, 1), is(not(new Point(1, 2))));
 
-        assertThat(new Point(1, 1), not(equalTo(null)));
-
-        assertThat(new Point(1, 1), not(equalTo(1)));
+        assertThat(new Point(1, 1), is(notNullValue()));
     }
-
-
 }

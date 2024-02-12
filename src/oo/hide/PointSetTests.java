@@ -7,11 +7,13 @@ import java.util.Arrays;
 import java.util.List;
 
 import static org.hamcrest.MatcherAssert.assertThat;
-import static org.hamcrest.Matchers.is;
-import static org.hamcrest.Matchers.not;
+import static org.hamcrest.Matchers.*;
 import static org.junit.Assert.*;
 
 public class PointSetTests {
+
+    // NB! If tests in EqualityTests do not pass then
+    // there's no point running tests in this class.
 
     @Test
     public void hasStringRepresentation() {
@@ -122,6 +124,32 @@ public class PointSetTests {
         }
 
         return set;
+    }
+
+    @Test
+    public void nullIsAValidElement() {
+        PointSet set = new PointSet();
+
+
+        set.add(new Point(1, 1));
+        set.add(null);
+        set.add(new Point(1, 2));
+
+        assertThat(set.toString(), is("(1, 1), null, (1, 2)"));
+    }
+
+    @Test
+    public void canRemoveElements() {
+        PointSet set = new PointSet();
+
+        set.add(new Point(1, 1));
+        set.add(new Point(1, 2));
+        set.add(new Point(1, 3));
+
+        set.remove(new Point(1, 4));
+        set.remove(new Point(1, 2));
+
+        assertThat(set.toString(), is("(1, 1), (1, 3)"));
     }
 
     @SuppressWarnings("PMD")
