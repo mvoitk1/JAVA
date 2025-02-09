@@ -5,7 +5,6 @@ public class Program {
     public static void main(String[] args) {
 
         int integer = asInteger("11001101");
-
         System.out.println(integer); // 205
     }
 
@@ -14,6 +13,13 @@ public class Program {
     }
 
     public static int asInteger(String input) {
+        int output = 0;
+        for (int i = 0; i < input.length(); i++) {
+            if (input.charAt(i) == '1') {
+                output += input.charAt(i);
+                System.out.println(input.charAt(i));
+            }
+        }
         return 0;
     }
 
