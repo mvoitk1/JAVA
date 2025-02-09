@@ -17,7 +17,7 @@ public class Program {
         for (int i = 0; i < input.length(); i++) {
             if (input.charAt(i) == '1') {
                 output += input.charAt(i);
-                System.out.println(input.charAt(i));
+                System.out.println(input);
             }
         }
         return 0;
