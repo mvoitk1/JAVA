@@ -9,23 +9,42 @@ public class Program {
     }
 
     public static String asBinaryString(int input) {
-        return "";
+        String result = "";
+        while (input > 0) {
+            if (input % 2 == 1) {
+                result += "1";
+            } else {
+                result += "0";
+            }
+            input /= 2;
+        }
+        return reversed(result);
     }
 
-    public static int asInteger(String input) {
-        int output = 0;
+    private static String reversed(String input) {
+         String result = "";
+         for (int i = 0; i < input.length(); i++) {
+             result = input.charAt(i) + result;
+         }
+         return result;
+    }
+
+    public static int asInteger(String input  ) {
+        int result = 0;
         for (int i = 0; i < input.length(); i++) {
             if (input.charAt(i) == '1') {
-                output += input.charAt(i);
-                System.out.println(input.charAt(i));
+                result += pow(2, input.length() - i - 1 );
             }
         }
-        return 0;
+        return result;
     }
 
     private static int pow(int arg, int power) {
         // Java has Math.pow() but this time write your own implementation.
-
-        return 0;
+        int result = 1;
+        for (int i = 0; i < power; i++) {
+            result *= arg;
+        }
+        return result ;
     }
 }
