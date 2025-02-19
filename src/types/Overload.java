@@ -3,6 +3,9 @@ package types;
 public class Overload {
 
     public static void main(String[] args) {
+        System.out.println(add("1", "4"));
+        System.out.println(add(1, 5));
+        System.out.println(add(1500000000L,15000000000L));
 
     }
 
