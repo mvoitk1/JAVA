@@ -1,8 +1,6 @@
 package types;
 
 import java.util.Arrays;
-import java.util.HashMap;
-import java.util.Map;
 import java.util.Random;
 
 public class Code {
@@ -19,8 +17,8 @@ public class Code {
 
     public static int sum(int[] numbers) {
         int sum = 0;
-        for (int i = 0; i < numbers.length; i++) {
-            sum += numbers[i];
+        for (int number : numbers) {
+            sum += number;
 
         }
 
@@ -30,8 +28,8 @@ public class Code {
     public static double average(int[] numbers) {
         double average = 0.0;
         int count = 0;
-        for (int i = 0; i < numbers.length; i++) {
-            average += numbers[i];
+        for (int number : numbers) {
+            average += number;
             count += 1;
         }
         return average / count;
@@ -42,21 +40,21 @@ public class Code {
         if (integers.length == 0) {
             return null;
         }
-        for (int i = 0; i < integers.length; i++) {
-            if (integers[i] < min) {
-                min = integers[i];
+        for (int integer : integers) {
+            if (integer < min) {
+                min = integer;
             }
         }
         return min;
     }
 
     public static String asString(int[] elements) {
-        String output = "" + elements[0];
+        StringBuilder output = new StringBuilder("" + elements[0]);
         for (int i = 1; i < elements.length; i++) {
-            output += ", " + elements[i];
+            output.append(", ").append(elements[i]);
 
         }
-        return output;
+        return output.toString();
     }
 
     public static Character mode(String input) {
@@ -70,11 +68,9 @@ public class Code {
     public static int isolatedSquareCount() {
         boolean[][] matrix = getSampleMatrix();
 
-        int isolatedCount = 0;
-
         // count isolates squares here
 
-        return isolatedCount;
+        return 0;
     }
 
     public static boolean isIsolated(int row, int col) {
