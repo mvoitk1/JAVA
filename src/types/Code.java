@@ -1,6 +1,8 @@
 package types;
 
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Random;
 
 public class Code {
@@ -10,22 +12,51 @@ public class Code {
         int[] numbers = {1, 3, -2, 9};
 
         System.out.println(sum(numbers)); // 11
+        System.out.println(average(numbers));
+        System.out.println(minimumElement(numbers));
+        System.out.println(asString(numbers));
     }
 
     public static int sum(int[] numbers) {
-        return 0;
+        int sum = 0;
+        for (int i = 0; i < numbers.length; i++) {
+            sum += numbers[i];
+
+        }
+
+        return sum;
     }
 
     public static double average(int[] numbers) {
-        return 0.0;
+        double average = 0.0;
+        int count = 0;
+        for (int i = 0; i < numbers.length; i++) {
+            average += numbers[i];
+            count += 1;
+        }
+        return average / count;
     }
 
     public static Integer minimumElement(int[] integers) {
-        return null;
+        int min = 0;
+        if (integers.length == 0) {
+            return null;
+        }
+        for (int i = 0; i < integers.length; i++) {
+            if (integers[i] < min) {
+                min = integers[i];
+            }
+        }
+        return min;
     }
 
     public static String asString(int[] elements) {
-        return "";
+        String output = "" + elements[0];
+        for (int i = 1; i < elements.length; i++) {
+            output += ", " + elements[i];
+
+        }
+        return output;
     }
 
     public static Character mode(String input) {
