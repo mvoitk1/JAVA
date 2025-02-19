@@ -13,6 +13,7 @@ public class Code {
         System.out.println(average(numbers));
         System.out.println(minimumElement(numbers));
         System.out.println(asString(numbers));
+        System.out.println(squareDigits("a2cc4g"));
     }
 
     public static int sum(int[] numbers) {
@@ -59,11 +60,26 @@ public class Code {
 
     public static Character mode(String input) {
 
-        return input.charAt(0);
+        return null;
     }
 
-    public static String squareDigits(String s) {
-        return s;
+    public static String squareDigits(String str) {
+        if (str == null || str.isEmpty()) {
+            return str;
+        }
+
+        StringBuilder result = new StringBuilder();
+        for (char ch : str.toCharArray()) {
+            if (Character.isDigit(ch)) {
+                int digit = Integer.parseInt(Character.toString(ch));
+                int squared = digit * digit;
+                result.append(squared);
+            } else {
+                result.append(ch);
+            }
+        }
+
+        return result.toString();
     }
 
     public static int isolatedSquareCount() {
@@ -71,7 +87,7 @@ public class Code {
 
         // count isolates squares here
 
-        return matrix.length;
+        return 0;
     }
 
     public static boolean isIsolated(int row, int col) {
@@ -79,7 +95,7 @@ public class Code {
 
         printMatrix(matrix);
 
-        return row * col == matrix.length;
+        return false;
     }
 
     private static void printMatrix(boolean[][] matrix) {
