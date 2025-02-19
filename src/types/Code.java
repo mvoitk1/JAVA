@@ -58,11 +58,12 @@ public class Code {
     }
 
     public static Character mode(String input) {
-        return null;
+
+        return input.charAt(0);
     }
 
     public static String squareDigits(String s) {
-        return "";
+        return s;
     }
 
     public static int isolatedSquareCount() {
@@ -70,7 +71,7 @@ public class Code {
 
         // count isolates squares here
 
-        return 0;
+        return matrix.length;
     }
 
     public static boolean isIsolated(int row, int col) {
@@ -78,7 +79,7 @@ public class Code {
 
         printMatrix(matrix);
 
-        return false;
+        return row * col == matrix.length;
     }
 
     private static void printMatrix(boolean[][] matrix) {
