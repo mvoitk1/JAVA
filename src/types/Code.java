@@ -7,7 +7,7 @@ public class Code {
 
     public static void main(String[] args) {
         System.out.println(sum(new int[]{1, 2, 3})); // Output: 6
-        System.out.println(average(new int[]{1, 2})); // Output: 1.5
+        System.out.println(average(new int[]{1, 2})); // Output:
     }
 
     public static int sum(int[] numbers) {
