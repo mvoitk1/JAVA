@@ -2,22 +2,10 @@ package types;
 
 import java.util.Arrays;
 import java.util.Random;
-import java.math.BigDecimal;
 
 public class Code {
 
-    public static void main(String[] args) {
-        int[] numbers = {1, 3, -2, 9};
-
-        System.out.println(sum(numbers)); // 11
-        System.out.println(average(numbers));
-        System.out.println(minimumElement(numbers));
-        System.out.println(asString(numbers));
-        System.out.println(squareDigits("a2cc4g"));
-        System.out.println(mode("asdassd"));
-        System.out.println(isIsolated(0, 0));
-        System.out.println(isolatedSquareCount());
-    }
+    public static void main(String[] args) {}
 
     public static int sum(int[] numbers) {
         int sum = 0;
