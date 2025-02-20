@@ -39,7 +39,11 @@ public class Code {
     }
 
     public static String asString(int[] elements) {
-        StringBuilder output = new StringBuilder("" + elements[0]);
+        if (elements.length == 0) {
+            return "";
+        }
+
+        StringBuilder output = new StringBuilder(String.valueOf(elements[0]));
         for (int i = 1; i < elements.length; i++) {
             output.append(", ").append(elements[i]);
         }
