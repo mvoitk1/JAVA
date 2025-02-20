@@ -3,10 +3,10 @@ package types;
 import java.util.Arrays;
 import java.util.Random;
 
+
 public class Code {
 
     public static void main(String[] args) {
-
         int[] numbers = {1, 3, -2, 9};
 
         System.out.println(sum(numbers)); // 11
@@ -28,20 +28,17 @@ public class Code {
     }
 
     public static double average(int[] numbers) {
-        double average = 0.0;
-        int count = 0;
+        if (numbers.length == 0) return 0.0;
+        double sum = 0.0;
         for (int number : numbers) {
-            average += number;
-            count += 1;
+            sum += number;
         }
-        return average / count;
+        return sum / numbers.length;
     }
 
     public static Integer minimumElement(int[] integers) {
-        int min = 0;
-        if (integers.length == 0) {
-            return null;
-        }
+        if (integers.length == 0) return null;
+        int min = integers[0];
         for (int integer : integers) {
             if (integer < min) {
                 min = integer;
@@ -59,32 +56,27 @@ public class Code {
     }
 
     public static Character mode(String input) {
-         int count1 = 0;
-         Character mode = null;
-         for (char c : input.toCharArray()) {
-             int count = 0;
-             for (int i = 0; i < input.length(); i++) {
-                 if (c == input.charAt(i)) {
-                     count++;
-                 }
-             }
-             if (count > count1) {
-                 mode = c;
-                 count1 = count;
-             }
-         }
+        int count1 = 0;
+        Character mode = null;
+        for (char c : input.toCharArray()) {
+            int count = 0;
+            for (char ch : input.toCharArray()) {
+                if (c == ch) count++;
+            }
+            if (count > count1) {
+                mode = c;
+                count1 = count;
+            }
+        }
         return mode;
     }
 
     public static String squareDigits(String str) {
-        if (str == null || str.isEmpty()) {
-            return str;
-        }
+        if (str == null || str.isEmpty()) return str;
         StringBuilder result = new StringBuilder();
         for (char ch : str.toCharArray()) {
             if (Character.isDigit(ch)) {
-                int digit = Integer.parseInt(Character.toString(ch));
-                int squared = digit * digit;
+                int squared = (ch - '0') * (ch - '0');
                 result.append(squared);
             } else {
                 result.append(ch);
@@ -104,27 +96,22 @@ public class Code {
                 }
             }
         }
-
         return count;
     }
 
     public static boolean isIsolated(int row, int col) {
         boolean[][] matrix = getSampleMatrix();
-
         printMatrix(matrix);
-        if (!matrix[row][col]) {
-            return false;
-        }
+        if (!matrix[row][col]) return false;
 
         int[] rowOffsets = {-1, -1, -1, 0, 0, 1, 1, 1};
         int[] colOffsets = {-1, 0, 1, -1, 1, -1, 0, 1};
+
         for (int i = 0; i < 8; i++) {
             int newRow = row + rowOffsets[i];
             int newCol = col + colOffsets[i];
             if (newRow >= 0 && newRow < matrix.length && newCol >= 0 && newCol < matrix[0].length) {
-                if (matrix[newRow][newCol]) {
-                    return false;
-                }
+                if (matrix[newRow][newCol]) return false;
             }
         }
         return true;
@@ -145,7 +132,6 @@ public class Code {
                 row[i] = r.nextInt(5) < 2;
             }
         }
-
         return matrix;
     }
 }
