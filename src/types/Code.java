@@ -84,15 +84,19 @@ public class Code {
     }
 
     public static int isolatedSquareCount() {
-        boolean[][] matrix = getSampleMatrix(); // Generate once and reuse
+        boolean[][] matrix = getSampleMatrix();
         int count = 0;
 
-        for (int row = 0; row < matrix.length; row++) {
-            for (int col = 0; col < matrix[row].length; col++) {
-                if (isIsolated(matrix, row, col)) {
+        int rowIndex = 0;
+        for (boolean[] row : matrix) {
+            int colIndex = 0;
+            for (boolean cell : row) {
+                if (cell && isIsolated(matrix, rowIndex, colIndex)) {
                     count++;
                 }
+                colIndex++;
             }
+            rowIndex++;
         }
         return count;
     }
@@ -110,7 +114,6 @@ public class Code {
         for (int i = 0; i < 8; i++) {
             int newRow = row + rowOffsets[i];
             int newCol = col + colOffsets[i];
-
             if (newRow >= 0 && newRow < matrix.length
                     && newCol >= 0 && newCol < matrix[0].length
                     && matrix[newRow][newCol]) {
@@ -132,9 +135,9 @@ public class Code {
         boolean[][] matrix = new boolean[10][10];
         Random r = new Random(5);
 
-        for (int row = 0; row < matrix.length; row++) {
-            for (int i = 0; i < matrix[row].length; i++) {
-                matrix[row][i] = (r.nextInt(5) < 2);
+        for (boolean[] row : matrix) {
+            for (int i = 0; i < row.length; i++) {
+                row[i] = (r.nextInt(5) < 2);
             }
         }
         return matrix;
