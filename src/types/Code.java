@@ -27,7 +27,9 @@ public class Code {
     }
 
     public static double average(int[] numbers) {
-        if (numbers.length == 0) return 0.0;{}
+        if (numbers.length == 0) {
+            return 0.0;
+        }
         double sum = 0.0;
         for (int number : numbers) {
             sum += number;
@@ -36,7 +38,9 @@ public class Code {
     }
 
     public static Integer minimumElement(int[] integers) {
-        if (integers.length == 0) return null;
+        if (integers.length == 0) {
+            return null;
+        }
         int min = integers[0];
         for (int integer : integers) {
             if (integer < min) {
@@ -60,7 +64,9 @@ public class Code {
         for (char c : input.toCharArray()) {
             int count = 0;
             for (char ch : input.toCharArray()) {
-                if (c == ch) count++;
+                if (c == ch) {
+                    count++;
+                }
             }
             if (count > count1) {
                 mode = c;
@@ -71,7 +77,9 @@ public class Code {
     }
 
     public static String squareDigits(String str) {
-        if (str == null || str.isEmpty()) return str;
+        if (str == null || str.isEmpty()) {
+            return str;
+        }
         StringBuilder result = new StringBuilder();
         for (char ch : str.toCharArray()) {
             if (Character.isDigit(ch)) {
@@ -101,7 +109,10 @@ public class Code {
     public static boolean isIsolated(int row, int col) {
         boolean[][] matrix = getSampleMatrix();
         printMatrix(matrix);
-        if (!matrix[row][col]) return false;
+
+        if (!matrix[row][col]) {
+            return false;
+        }
 
         int[] rowOffsets = {-1, -1, -1, 0, 0, 1, 1, 1};
         int[] colOffsets = {-1, 0, 1, -1, 1, -1, 0, 1};
@@ -109,8 +120,11 @@ public class Code {
         for (int i = 0; i < 8; i++) {
             int newRow = row + rowOffsets[i];
             int newCol = col + colOffsets[i];
+
             if (newRow >= 0 && newRow < matrix.length && newCol >= 0 && newCol < matrix[0].length) {
-                if (matrix[newRow][newCol]) return false;
+                if (matrix[newRow][newCol]) {
+                    return false;
+                }
             }
         }
         return true;
