@@ -5,7 +5,10 @@ import java.util.Random;
 
 public class Code {
 
-    public static void main(String[] args) {}
+    public static void main(String[] args) {
+        System.out.println(sum(new int[]{1, 2, 3})); // Output: 6
+        System.out.println(average(new int[]{1, 2})); // Output: 1.5
+    }
 
     public static int sum(int[] numbers) {
         int sum = 0;
@@ -19,11 +22,7 @@ public class Code {
         if (numbers.length == 0) {
             return 0.0;
         }
-        double sum = 0.0;
-        for (int number : numbers) {
-            sum += number;
-        }
-        return sum / numbers.length;
+        return Double.valueOf(sum(numbers)) / numbers.length;
     }
 
     public static Integer minimumElement(int[] integers) {
