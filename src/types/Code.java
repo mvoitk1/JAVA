@@ -1,37 +1,28 @@
 package types;
 
 import java.util.Arrays;
-import java.util.HashMap;
-import java.util.Map;
 import java.util.Random;
 
 public class Code {
 
     public static void main(String[] args) {
-        System.out.println(sum(new int[]{1, 2, 3})); // Expected: 6
-        System.out.println(average(new int[]{1, 2})); // Expected: 1.5
-
-        int count = isolatedSquareCount();
-        System.out.println("Number of isolated squares = " + count);
+        System.out.println(sum(new int[]{1, 2, 3})); // Output: 6
+        System.out.println(average(new int[]{1, 2})); // Output: 1.5
     }
 
     public static int sum(int[] numbers) {
-        int total = 0;
-        for (int n : numbers) {
-            total += n;
+        int sum = 0;
+        for (int number : numbers) {
+            sum += number;
         }
-        return total;
+        return sum;
     }
 
     public static double average(int[] numbers) {
         if (numbers.length == 0) {
             return 0.0;
         }
-        int sum = 0;
-        for (int n : numbers) {
-            sum += n;
-        }
-        return Double.valueOf(sum) / numbers.length;
+        return (double) sum(numbers) / numbers.length;
     }
 
     public static Integer minimumElement(int[] integers) {
@@ -39,89 +30,87 @@ public class Code {
             return null;
         }
         int min = integers[0];
-        for (int i = 1; i < integers.length; i++) {
-            if (integers[i] < min) {
-                min = integers[i];
+        for (int integer : integers) {
+            if (integer < min) {
+                min = integer;
             }
         }
         return min;
     }
 
     public static String asString(int[] elements) {
-        if (elements.length == 0) {
-            return "";
-        }
-        String result = Integer.toString(elements[0]);
+        StringBuilder output = new StringBuilder("" + elements[0]);
         for (int i = 1; i < elements.length; i++) {
-            result += ", " + elements[i];
+            output.append(", ").append(elements[i]);
         }
-        return result;
+        return output.toString();
     }
 
     public static Character mode(String input) {
-        if (input.isEmpty()) {
-            return null;
-        }
-        Map<Character, Integer> freq = new HashMap<>();
+        int count1 = 0;
+        Character mode = null;
         for (char c : input.toCharArray()) {
-            freq.put(c, freq.getOrDefault(c, 0) + 1);
-        }
-        Character mostFrequent = null;
-        int maxCount = 0;
-        for (Map.Entry<Character, Integer> entry : freq.entrySet()) {
-            if (mostFrequent == null || entry.getValue() > maxCount) {
-                mostFrequent = entry.getKey();
-                maxCount = entry.getValue();
+            int count = 0;
+            for (char ch : input.toCharArray()) {
+                if (c == ch) {
+                    count++;
+                }
+            }
+            if (count > count1) {
+                mode = c;
+                count1 = count;
             }
         }
-        return mostFrequent;
+        return mode;
     }
 
-    public static String squareDigits(String s) {
-        char[] chars = s.toCharArray();
-        String result = "";
-        for (char c : chars) {
-            if (Character.isDigit(c)) {
-                int digit = Integer.parseInt(Character.toString(c));
-                int squared = digit * digit;
-                result += squared;
+    public static String squareDigits(String str) {
+        if (str == null || str.isEmpty()) {
+            return str;
+        }
+        StringBuilder result = new StringBuilder();
+        for (char ch : str.toCharArray()) {
+            if (Character.isDigit(ch)) {
+                int squared = (ch - '0') * (ch - '0');
+                result.append(squared);
             } else {
-                result += c;
+                result.append(ch);
             }
         }
-        return result;
+        return result.toString();
     }
 
     public static int isolatedSquareCount() {
         boolean[][] matrix = getSampleMatrix();
+        int count = 0;
 
-        int isolatedCount = 0;
-        for (int i = 0; i < matrix.length; i++) {
-            for (int j = 0; j < matrix[i].length; j++) {
-                if (isIsolated(i, j)) {
-                    isolatedCount++;
+        for (int row = 0; row < matrix.length; row++) {
+            for (int col = 0; col < matrix[0].length; col++) {
+                if (isIsolated(row, col)) {
+                    count++;
                 }
             }
         }
-        return isolatedCount;
+        return count;
     }
+
     public static boolean isIsolated(int row, int col) {
         boolean[][] matrix = getSampleMatrix();
+        printMatrix(matrix);
 
-        int[] offsets = {-1, 0, 1};
+        if (!matrix[row][col]) {
+            return false;
+        }
 
-        for (int dr : offsets) {
-            for (int dc : offsets) {
-                if (dr == 0 && dc == 0) {
-                    continue;
-                }
-                int r = row + dr;
-                int c = col + dc;
-                if (r >= 0 && r < matrix.length && c >= 0 && c < matrix[r].length) {
-                    if (matrix[r][c]) {
-                        return false;
-                    }
-                }
+        int[] rowOffsets = {-1, -1, -1, 0, 0, 1, 1, 1};
+        int[] colOffsets = {-1, 0, 1, -1, 1, -1, 0, 1};
+
+        for (int i = 0; i < 8; i++) {
+            int newRow = row + rowOffsets[i];
+            int newCol = col + colOffsets[i];
+
+            if (newRow >= 0 && newRow < matrix.length && newCol >= 0 && newCol < matrix[0].length && matrix[newRow][newCol]) {
+                return false;
             }
         }
         return true;
@@ -135,11 +124,11 @@ public class Code {
 
     private static boolean[][] getSampleMatrix() {
         boolean[][] matrix = new boolean[10][10];
-        Random r = new Random(5);
 
+        Random r = new Random(5);
         for (boolean[] row : matrix) {
             for (int i = 0; i < row.length; i++) {
-                row[i] = (r.nextInt(5) < 2);
+                row[i] = r.nextInt(5) < 2;
             }
         }
         return matrix;
