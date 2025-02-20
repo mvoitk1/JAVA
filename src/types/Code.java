@@ -1,11 +1,14 @@
 package types;
 
+import java.math.BigDecimal;
 import java.util.Arrays;
 import java.util.Random;
 
 public class Code {
 
-    public static void main(String[] args) {}
+    public static void main(String[] args) {
+        System.out.println("Isolated squares count: " + isolatedSquareCount());
+    }
 
     public static int sum(int[] numbers) {
         int sum = 0;
@@ -40,6 +43,9 @@ public class Code {
     }
 
     public static String asString(int[] elements) {
+        if (elements.length == 0) {
+            return "";
+        }
         StringBuilder output = new StringBuilder("" + elements[0]);
         for (int i = 1; i < elements.length; i++) {
             output.append(", ").append(elements[i]);
@@ -48,7 +54,7 @@ public class Code {
     }
 
     public static Character mode(String input) {
-        int count1 = 0;
+        int maxCount = 0;
         Character mode = null;
         for (char c : input.toCharArray()) {
             int count = 0;
@@ -57,9 +63,9 @@ public class Code {
                     count++;
                 }
             }
-            if (count > count1) {
+            if (count > maxCount) {
                 mode = c;
-                count1 = count;
+                maxCount = count;
             }
         }
         return mode;
@@ -85,20 +91,21 @@ public class Code {
         boolean[][] matrix = getSampleMatrix();
         int count = 0;
 
-        for (int row = 0; row < matrix.length; row++) {
-            for (int col = 0; col < matrix[0].length; col++) {
-                if (isIsolated(row, col)) {
+        int rowIndex = 0;
+        for (boolean[] row : matrix) {
+            int colIndex = 0;
+            for (boolean cell : row) {
+                if (isIsolated(matrix, rowIndex, colIndex)) {
                     count++;
                 }
+                colIndex++;
             }
+            rowIndex++;
         }
         return count;
     }
 
-    public static boolean isIsolated(int row, int col) {
-        boolean[][] matrix = getSampleMatrix();
-        printMatrix(matrix);
-
+    public static boolean isIsolated(boolean[][] matrix, int row, int col) {
         if (!matrix[row][col]) {
             return false;
         }
@@ -125,13 +132,45 @@ public class Code {
 
     private static boolean[][] getSampleMatrix() {
         boolean[][] matrix = new boolean[10][10];
-
         Random r = new Random(5);
+
         for (boolean[] row : matrix) {
-            for (int i = 0; i < row.length; i++) {
-                row[i] = r.nextInt(5) < 2;
+            int colIndex = 0;
+            for (boolean cell : row) {
+                row[colIndex] = r.nextInt(5) < 2;
+                colIndex++;
             }
         }
         return matrix;
+    }
+
+    public static boolean containsTrueCell(boolean[][] matrix) {
+        for (boolean[] row : matrix) {
+            for (boolean cell : row) {
+                if (cell) {
+                    return true; // Early return to reduce complexity
+                }
+            }
+        }
+        return false;
+    }
+
+    public static int[] findFirstTrueCell(boolean[][] matrix) {
+        for (int rowIndex = 0; rowIndex < matrix.length; rowIndex++) {
+            for (int colIndex = 0; colIndex < matrix[rowIndex].length; colIndex++) {
+                if (matrix[rowIndex][colIndex]) {
+                    return new int[]{rowIndex, colIndex}; // Early return
+                }
+            }
+        }
+        return new int[]{-1, -1}; // Indicates not found
+    }
+
+    public static BigDecimal getBigDecimalValue() {
+        return new BigDecimal("0.1"); // Corrected to use String literal
+    }
+
+    public static int getCount(int[] arr) {
+        return arr.length; // Removed unnecessary local variable
     }
 }
