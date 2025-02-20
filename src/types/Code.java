@@ -6,8 +6,11 @@ import java.util.Random;
 public class Code {
 
     public static void main(String[] args) {
-        System.out.println(sum(new int[]{1, 2, 3})); // Output: 6
-        System.out.println(average(new int[]{1, 2})); // Output: 1.5
+        System.out.println(sum(new int[]{1, 2, 3})); // Expected: 6
+        System.out.println(average(new int[]{1, 2})); // Expected: 1.5
+
+        int count = isolatedSquareCount();
+        System.out.println("Number of isolated squares = " + count);
     }
 
     public static int sum(int[] numbers) {
@@ -47,7 +50,7 @@ public class Code {
     }
 
     public static Character mode(String input) {
-        int count1 = 0;
+        int highestCount = 0;
         Character mode = null;
         for (char c : input.toCharArray()) {
             int count = 0;
@@ -56,9 +59,9 @@ public class Code {
                     count++;
                 }
             }
-            if (count > count1) {
+            if (count > highestCount) {
                 mode = c;
-                count1 = count;
+                highestCount = count;
             }
         }
         return mode;
@@ -81,12 +84,12 @@ public class Code {
     }
 
     public static int isolatedSquareCount() {
-        boolean[][] matrix = getSampleMatrix();
+        boolean[][] matrix = getSampleMatrix(); // Generate once and reuse
         int count = 0;
 
         for (int row = 0; row < matrix.length; row++) {
-            for (int col = 0; col < matrix[0].length; col++) {
-                if (isIsolated(row, col)) {
+            for (int col = 0; col < matrix[row].length; col++) {
+                if (isIsolated(matrix, row, col)) {
                     count++;
                 }
             }
@@ -94,8 +97,7 @@ public class Code {
         return count;
     }
 
-    public static boolean isIsolated(int row, int col) {
-        boolean[][] matrix = getSampleMatrix();
+    public static boolean isIsolated(boolean[][] matrix, int row, int col) {
         printMatrix(matrix);
 
         if (!matrix[row][col]) {
@@ -109,7 +111,9 @@ public class Code {
             int newRow = row + rowOffsets[i];
             int newCol = col + colOffsets[i];
 
-            if (newRow >= 0 && newRow < matrix.length && newCol >= 0 && newCol < matrix[0].length && matrix[newRow][newCol]) {
+            if (newRow >= 0 && newRow < matrix.length
+                    && newCol >= 0 && newCol < matrix[0].length
+                    && matrix[newRow][newCol]) {
                 return false;
             }
         }
@@ -117,18 +121,20 @@ public class Code {
     }
 
     private static void printMatrix(boolean[][] matrix) {
+        System.out.println("Current Matrix:");
         for (boolean[] row : matrix) {
             System.out.println(Arrays.toString(row));
         }
+        System.out.println();
     }
 
     private static boolean[][] getSampleMatrix() {
         boolean[][] matrix = new boolean[10][10];
-
         Random r = new Random(5);
-        for (boolean[] row : matrix) {
-            for (int i = 0; i < row.length; i++) {
-                row[i] = r.nextInt(5) < 2;
+
+        for (int row = 0; row < matrix.length; row++) {
+            for (int i = 0; i < matrix[row].length; i++) {
+                matrix[row][i] = (r.nextInt(5) < 2);
             }
         }
         return matrix;
