@@ -121,10 +121,8 @@ public class Code {
             int newRow = row + rowOffsets[i];
             int newCol = col + colOffsets[i];
 
-            if (newRow >= 0 && newRow < matrix.length && newCol >= 0 && newCol < matrix[0].length) {
-                if (matrix[newRow][newCol]) {
-                    return false;
-                }
+            if (newRow >= 0 && newRow < matrix.length && newCol >= 0 && newCol < matrix[0].length && matrix[newRow][newCol]) {
+                return false;
             }
         }
         return true;
