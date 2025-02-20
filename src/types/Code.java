@@ -80,7 +80,6 @@ public class Code {
         if (str == null || str.isEmpty()) {
             return str;
         }
-
         StringBuilder result = new StringBuilder();
         for (char ch : str.toCharArray()) {
             if (Character.isDigit(ch)) {
@@ -91,7 +90,6 @@ public class Code {
                 result.append(ch);
             }
         }
-
         return result.toString();
     }
 
