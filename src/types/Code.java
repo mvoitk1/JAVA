@@ -22,7 +22,7 @@ public class Code {
         if (numbers.length == 0) {
             return 0.0;
         }
-        return Double.valueOf(sum(numbers)) / numbers.length;
+        return (double) sum(numbers) / numbers.length;
     }
 
     public static Integer minimumElement(int[] integers) {
