@@ -27,7 +27,7 @@ public class Code {
     }
 
     public static double average(int[] numbers) {
-        if (numbers.length == 0) return 0.0;
+        if (numbers.length == 0) return 0.0;{}
         double sum = 0.0;
         for (int number : numbers) {
             sum += number;
