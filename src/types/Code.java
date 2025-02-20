@@ -2,6 +2,7 @@ package types;
 
 import java.util.Arrays;
 import java.util.Random;
+import java.math.BigDecimal;
 
 public class Code {
 
