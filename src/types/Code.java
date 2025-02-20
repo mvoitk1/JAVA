@@ -14,6 +14,9 @@ public class Code {
         System.out.println(minimumElement(numbers));
         System.out.println(asString(numbers));
         System.out.println(squareDigits("a2cc4g"));
+        System.out.println(mode("asdassd"));
+        System.out.println(Code.isIsolated(0, 0));
+        System.out.println(Code.isolatedSquareCount());
     }
 
     public static int sum(int[] numbers) {
@@ -59,8 +62,21 @@ public class Code {
     }
 
     public static Character mode(String input) {
-
-        return null;
+         int count1 = 0;
+         Character mode = null;
+         for (char c : input.toCharArray()) {
+             int count = 0;
+             for (int i = 0; i < input.length(); i++) {
+                 if (c == input.charAt(i)) {
+                     count++;
+                 }
+             }
+             if (count > count1) {
+                 mode = c;
+                 count1 = count;
+             }
+         }
+        return mode;
     }
 
     public static String squareDigits(String str) {
@@ -84,18 +100,39 @@ public class Code {
 
     public static int isolatedSquareCount() {
         boolean[][] matrix = getSampleMatrix();
+        int count = 0;
 
-        // count isolates squares here
+        for (int row = 0; row < matrix.length; row++) {
+            for (int col = 0; col < matrix[0].length; col++) {
+                if (isIsolated(row, col)) {
+                    count++;
+                }
+            }
+        }
 
-        return 0;
+        return count;
     }
 
     public static boolean isIsolated(int row, int col) {
         boolean[][] matrix = getSampleMatrix();
 
         printMatrix(matrix);
+        if (!matrix[row][col]) {
+            return false;
+        }
 
-        return false;
+        int[] rowOffsets = {-1, -1, -1, 0, 0, 1, 1, 1};
+        int[] colOffsets = {-1, 0, 1, -1, 1, -1, 0, 1};
+        for (int i = 0; i < 8; i++) {
+            int newRow = row + rowOffsets[i];
+            int newCol = col + colOffsets[i];
+            if (newRow >= 0 && newRow < matrix.length && newCol >= 0 && newCol < matrix[0].length) {
+                if (matrix[newRow][newCol]) {
+                    return false;
+                }
+            }
+        }
+        return true;
     }
 
     private static void printMatrix(boolean[][] matrix) {
