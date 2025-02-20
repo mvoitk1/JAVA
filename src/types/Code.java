@@ -15,17 +15,15 @@ public class Code {
         System.out.println(asString(numbers));
         System.out.println(squareDigits("a2cc4g"));
         System.out.println(mode("asdassd"));
-        System.out.println(Code.isIsolated(0, 0));
-        System.out.println(Code.isolatedSquareCount());
+        System.out.println(isIsolated(0, 0));
+        System.out.println(isolatedSquareCount());
     }
 
     public static int sum(int[] numbers) {
         int sum = 0;
         for (int number : numbers) {
             sum += number;
-
         }
-
         return sum;
     }
 
@@ -56,7 +54,6 @@ public class Code {
         StringBuilder output = new StringBuilder("" + elements[0]);
         for (int i = 1; i < elements.length; i++) {
             output.append(", ").append(elements[i]);
-
         }
         return output.toString();
     }
