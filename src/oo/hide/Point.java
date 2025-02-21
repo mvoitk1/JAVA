@@ -2,8 +2,8 @@ package oo.hide;
 
 public class Point {
 
-    private int x;
-    private int y;
+    public final int x;
+    public final int y;
 
     public Point(int x, int y) {
         this.x = x;
@@ -18,5 +18,10 @@ public class Point {
     @Override
     public boolean equals(Object obj) {
         return false;
+    }
+
+    @Override
+    public int hashCode() {
+        return 0; // no need to change this
     }
 }
