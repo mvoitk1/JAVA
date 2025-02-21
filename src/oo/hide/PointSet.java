@@ -30,4 +30,9 @@ public class PointSet {
 
     public void remove(Point point) {
     }
+
+    @Override
+    public int hashCode() {
+        return 0; // no need to change this
+    }
 }
