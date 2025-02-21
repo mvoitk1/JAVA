@@ -1,8 +1,8 @@
 package oo.struct;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-public class Runner {
+public class PointArrayTests {
 
     @Test
     public void coordinatesAsArrays() {

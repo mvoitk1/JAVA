@@ -1,14 +1,13 @@
 package oo.hide;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import java.lang.reflect.Field;
 import java.util.Arrays;
 import java.util.List;
 
-import static org.hamcrest.MatcherAssert.assertThat;
-import static org.hamcrest.Matchers.*;
-import static org.junit.Assert.*;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class PointSetTests {
 
@@ -23,22 +22,22 @@ public class PointSetTests {
         set.add(new Point(2, 1));
         set.add(new Point(1, 2));
 
-        assertThat(set.toString(), is("(1, 1), (2, 1), (1, 2)"));
+        assertThat(set.toString()).isEqualTo("(1, 1), (2, 1), (1, 2)");
     }
 
     @Test
     public void keepsTrackOfTheSize() {
         PointSet set = new PointSet();
 
-        assertThat(set.size(), is(0));
+        assertThat(set.size()).isEqualTo(0);
 
         set.add(new Point(1, 1));
 
-        assertThat(set.size(), is(1));
+        assertThat(set.size()).isEqualTo(1);
 
         set.add(new Point(2, 1));
 
-        assertThat(set.size(), is(2));
+        assertThat(set.size()).isEqualTo(2);
     }
 
     @Test
@@ -59,24 +58,23 @@ public class PointSetTests {
 
         set.add(new Point(1, 1));
 
-        assertThat(set.toString(), is("(1, 1)"));
+        assertThat(set.toString()).isEqualTo("(1, 1)");
 
         set.add(new Point(1, 1));
 
-        assertThat(set.toString(), is("(1, 1)"));
+        assertThat(set.toString()).isEqualTo("(1, 1)");
     }
 
     @Test
     public void pointSetSupportsEqualityTesting() {
-        assertThat(getSet(), is(getSet()));
+        assertThat(getSet()).isEqualTo(getSet());
 
-        assertThat(getSet(new Point(1, 1)), is(not(getSet())));
+        assertThat(getSet(new Point(1, 1))).isNotEqualTo(getSet());
 
-        assertThat(getSet(new Point(1, 1)),
-                is(not(getSet(new Point(1, 2)))));
+        assertThat(getSet(new Point(1, 1))).isNotEqualTo(getSet(new Point(1, 2)));
 
-        assertThat(getSet(new Point(1, 1), new Point(1, 2)),
-                is(getSet(new Point(1, 2), new Point(1, 1))));
+        assertThat(getSet(new Point(1, 1), new Point(1, 2))).isEqualTo(
+                   getSet(new Point(1, 2), new Point(1, 1)));
     }
 
     @Test
@@ -86,9 +84,9 @@ public class PointSetTests {
 
         PointSet remainder = a.subtract(b);
 
-        assertThat(a, is(getSet(new Point(1, 1), new Point(1, 2))));
+        assertThat(a).isEqualTo(getSet(new Point(1, 1), new Point(1, 2)));
 
-        assertThat(remainder, is(getSet(new Point(1, 2))));
+        assertThat(remainder).isEqualTo(getSet(new Point(1, 2)));
     }
 
     @Test
@@ -98,9 +96,9 @@ public class PointSetTests {
 
         PointSet intersection = a.intersect(b);
 
-        assertThat(a, is(getSet(new Point(1, 1), new Point(1, 2))));
+        assertThat(a).isEqualTo(getSet(new Point(1, 1), new Point(1, 2)));
 
-        assertThat(intersection, is(getSet(new Point(1, 1))));
+        assertThat(intersection).isEqualTo(getSet(new Point(1, 1)));
     }
 
     @Test
@@ -110,11 +108,11 @@ public class PointSetTests {
         set.add(new Point(1, 1));
         set.add(new Point(2, 1));
 
-        assertThat(getInternalArray(set).length, is(2));
+        assertThat(getInternalArray(set).length).isEqualTo(2);
 
         set.add(new Point(3, 1));
 
-        assertThat(getInternalArray(set).length, is(4));
+        assertThat(getInternalArray(set).length).isEqualTo(4);
     }
 
     private PointSet getSet(Point... points) {
@@ -135,7 +133,7 @@ public class PointSetTests {
         set.add(null);
         set.add(new Point(1, 2));
 
-        assertThat(set.toString(), is("(1, 1), null, (1, 2)"));
+        assertThat(set.toString()).isEqualTo("(1, 1), null, (1, 2)");
     }
 
     @Test
@@ -149,7 +147,7 @@ public class PointSetTests {
         set.remove(new Point(1, 4));
         set.remove(new Point(1, 2));
 
-        assertThat(set.toString(), is("(1, 1), (1, 3)"));
+        assertThat(set.toString()).isEqualTo("(1, 1), (1, 3)");
     }
 
     @SuppressWarnings("PMD")
@@ -170,10 +168,10 @@ public class PointSetTests {
             fail("PointSet should have just one field of type Point[]");
         }
 
-        integerArrayFields.get(0).setAccessible(true);
+        integerArrayFields.getFirst().setAccessible(true);
 
         try {
-            return (Point[]) integerArrayFields.get(0).get(set);
+            return (Point[]) integerArrayFields.getFirst().get(set);
         } catch (IllegalAccessException e) {
             throw new RuntimeException(e);
         }

@@ -1,11 +1,10 @@
 package oo.hide;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import static junit.framework.TestCase.assertTrue;
-import static org.hamcrest.MatcherAssert.assertThat;
-import static org.hamcrest.Matchers.*;
-import static org.junit.Assert.assertFalse;
+import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class EqualityTests {
 
@@ -16,10 +15,12 @@ public class EqualityTests {
 
         assertTrue(new Point(1, 2).equals(new Point(1, 2)));
 
-        assertThat(new Point(1, 2), is(new Point(1, 2)));
+        assertThat(new Point(1, 2)).isEqualTo(new Point(1, 2));
 
-        assertThat(new Point(1, 1), is(not(new Point(1, 2))));
+        assertThat(new Point(1, 1)).isNotEqualTo(new Point(1, 2));
 
-        assertThat(new Point(1, 1), is(notNullValue()));
+        assertThat(new Point(1, 1)).isNotNull();
     }
+
+
 }
