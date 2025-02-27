@@ -10,7 +10,8 @@ public class Code {
         if (inputString == null || inputString.isEmpty()) {
             return 0;
         }
-        int streak = 1, currentStreak = 1;
+        int streak = 1;
+        int currentStreak = 1;
         char[] chars = inputString.toCharArray();
 
         for (int i = 1; i < chars.length; i++) {
