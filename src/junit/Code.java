@@ -1,5 +1,7 @@
 package junit;
 
+import java.util.Arrays;
+
 public class Code {
 
     public static boolean isSpecial(int candidate) {
@@ -85,7 +87,15 @@ public class Code {
 
 
     public static int sumIgnoringDuplicates(int[] integers) {
-        return 0;
+        if (integers == null || integers.length == 0) {
+            return 0;
+        }
+        int[] values = removeDuplicates(integers);
+        int sum = 0;
+        for (int value : values) {
+            sum += value;
+        }
+        return sum;
     }
 
 }
