@@ -33,30 +33,36 @@ public class Code {
         if (inputString == null || inputString.isEmpty()) {
             return null;
         }
-        int count1 = 0;
+
         Character mode = null;
-        for (char c : inputString.toCharArray()) {
-            int count = 0;
-            for (char ch : inputString.toCharArray()) {
-                if (c == ch) {
-                    count++;
-                }
-            }
-            if (count > count1) {
+        int maxCount = 0;
+
+        for (int i = 0; i < inputString.length(); i++) {
+            char c = inputString.charAt(i);
+            int count = getCharacterCount(inputString, c);
+
+            if (count > maxCount) {
                 mode = c;
-                count1 = count;
+                maxCount = count;
             }
         }
+
         return mode;
     }
 
     public static int getCharacterCount(String allCharacters, char targetCharacter) {
-        return 0;
+        int count = 0;
+        for (int i = 0; i < allCharacters.length(); i++) {
+            if (allCharacters.charAt(i) == targetCharacter) {
+                count++;
+            }
+        }
+        return count;
     }
 
     public static int[] removeDuplicates(int[] integers) {
         if (integers == null || integers.length == 0) {
-            return new int[0]; // Kui sisend on tühi või null, tagasta tühi massiiv
+            return new int[0];
         }
 
         int[] temp = new int[integers.length];
