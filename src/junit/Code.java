@@ -59,9 +59,9 @@ public class Code {
         int[] temp = new int[integers.length];
         int uniqueCount = 0;
 
-        for (int i = 0; i < integers.length; i++) {
-            if (!contains(temp, uniqueCount, integers[i])) {
-                temp[uniqueCount++] = integers[i];
+        for (int integer : integers) {
+            if (!contains(temp, uniqueCount, integer)) {
+                temp[uniqueCount++] = integer;
             }
         }
 
