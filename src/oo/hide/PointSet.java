@@ -26,6 +26,7 @@ public class PointSet {
         }
     }
 
+    @Override
     public String toString() {
         StringBuilder result = new StringBuilder();
         for (int i = 0; i < size; i++) {
@@ -37,11 +38,17 @@ public class PointSet {
         return result.toString();
     }
 
+    @Override
     public boolean equals(Object obj) {
-        if (this == obj) return true;
-        if (!(obj instanceof PointSet)) return false;
-        PointSet other = (PointSet) obj;
-        if (this.size != other.size) return false;
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof PointSet other)) {
+            return false;
+        }
+        if (this.size != other.size) {
+            return false;
+        }
         for (int i = 0; i < size; i++) {
             if (!other.contains(points[i])) {
                 return false;
@@ -86,7 +93,6 @@ public class PointSet {
         for (int i = 0; i < size; i++) {
             if (points[i].equals(point)) {
                 points[i] = points[size - 1];
-                points[size - 1] = null;
                 size--;
                 return;
             }
