@@ -82,7 +82,6 @@ public class PointSet {
         }
         return result;
     }
-
     public void remove(Point point) {
         for (int i = 0; i < size; i++) {
             if (points[i].equals(point)) {
