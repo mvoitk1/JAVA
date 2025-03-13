@@ -50,6 +50,14 @@ public class NumberConverterTests {
 
         assertThat(converter.numberInWords(13)).isEqualTo("thirteen");
 
+        assertThat(converter.numberInWords(14)).isEqualTo("fourteen");
+
+        assertThat(converter.numberInWords(80)).isEqualTo("eighty");
+
+        assertThat(converter.numberInWords(90)).isEqualTo("ninety");
+
+        assertThat(converter.numberInWords(23)).isEqualTo("twenty-three");
+
         assertThat(converter.numberInWords(123)).isEqualTo("one hundred twenty-three");
     }
 
@@ -105,4 +113,11 @@ public class NumberConverterTests {
         return Files.readAllLines(Paths.get(String.format(template, lang)),
                 StandardCharsets.ISO_8859_1);
     }
+
+    @Test
+    public void tester() {
+        NumberConverter converter = new NumberConverter("en");
+        System.out.println(converter);
+    }
+
 }
