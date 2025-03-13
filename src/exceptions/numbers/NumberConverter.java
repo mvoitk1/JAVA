@@ -58,12 +58,8 @@ public class NumberConverter {
                         .append(properties.getProperty("hundred-before-delimiter"))
                         .append(properties.getProperty("hundred"))
                         .append(properties.getProperty("hundred-after-delimiter"));
-                if (properties.containsKey(String.valueOf(number - 100))) {
-                    result.append(properties.getProperty(String.valueOf(number - 100)));
-                }
-                else if (number - 100 < 30) {
-                            result.append(properties.getProperty(String.valueOf(teens)))
-                            .append(properties.getProperty("teen"));
+                if (number - 100 < 100) {
+                    return getString(result, tens, ones);
                 }
             }
 
@@ -74,23 +70,27 @@ public class NumberConverter {
             }
 
             if (number < 100) {
-                if (properties.containsKey(tens + "0")){
-                    result.append(properties.getProperty(tens + "0"));
-                    if (ones != 0){
-                        result.append(properties.getProperty("tens-after-delimiter"))
-                                .append(properties.getProperty(String.valueOf(ones)));
-
-                    }
-                    return result.toString();
-                }
-                result.append(properties.getProperty(String.valueOf(tens)))
-                        .append(properties.getProperty("tens-suffix"));
-                if (ones != 0){
-                    result.append(properties.getProperty("tens-after-delimiter"))
-                            .append(properties.getProperty(String.valueOf(ones)));
-                }
-                return result.toString();
+                return getString(result, tens, ones);
             }
+        return result.toString();
+    }
+
+    private String getString(StringBuilder result, int tens, int ones) {
+        if (properties.containsKey(tens + "0")) {
+            result.append(properties.getProperty(tens + "0"));
+            if (ones != 0) {
+                result.append(properties.getProperty("tens-after-delimiter"))
+                        .append(properties.getProperty(String.valueOf(ones)));
+
+            }
+            return result.toString();
+        }
+        result.append(properties.getProperty(String.valueOf(tens)))
+                .append(properties.getProperty("tens-suffix"));
+        if (ones != 0) {
+            result.append(properties.getProperty("tens-after-delimiter"))
+                    .append(properties.getProperty(String.valueOf(ones)));
+        }
         return result.toString();
     }
 }
