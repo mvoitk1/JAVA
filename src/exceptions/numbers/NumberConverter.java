@@ -65,7 +65,6 @@ public class NumberConverter {
                             result.append(properties.getProperty(String.valueOf(teens)))
                             .append(properties.getProperty("teen"));
                 }
-
             }
 
             if (number <= 19) {
