@@ -92,7 +92,6 @@ public class NumberConverter {
                 }
                 return result.toString();
             }
-
         return result.toString();
     }
 }
