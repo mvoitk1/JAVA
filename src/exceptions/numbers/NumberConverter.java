@@ -11,7 +11,7 @@ public class NumberConverter {
     private final Properties properties = new Properties();
 
     public NumberConverter(String lang) {
-        String filePath = "src/exceptions/numbers/numbers_"+ lang +".properties";
+        String filePath = "src/exceptions/numbers/numbers_" + lang + ".properties";
 
         try (FileInputStream is = new FileInputStream(filePath)) {
 
@@ -35,62 +35,97 @@ public class NumberConverter {
 
         StringBuilder result = new StringBuilder();
 
+        int hundreds = number / 100;
+        int tens = number % 100;
+        int teens = number % 100 / 10 * 10;
+        int secondnr = number % 100 / 10;
+        int ones = number % 10;
 
-            int hundreds = number / 100;
-            int tens = (number % 100) / 10;
-            int teens = number % 10;
-            int ones = number % 10;
-
-            if (properties.containsKey(String.valueOf(number))) {
-                result.append(properties.getProperty(String.valueOf(number)));
-                return result.toString();
-            }
-
-            if (number == 100) {
-                result.append(properties.getProperty(String.valueOf(hundreds)))
-                        .append(properties.getProperty("hundred-before-delimiter"))
-                        .append(properties.getProperty("hundred"));
-                return result.toString();
-            }
-
-            if (number > 100) {
-                result.append(properties.getProperty(String.valueOf(hundreds)))
-                        .append(properties.getProperty("hundred-before-delimiter"))
-                        .append(properties.getProperty("hundred"))
-                        .append(properties.getProperty("hundred-after-delimiter"));
-                if (number - 100 < 100) {
-                    return getString(result, tens, ones);
-                }
-            }
-
-            if (number <= 19) {
-                result.append(properties.getProperty(String.valueOf(teens)))
-                        .append(properties.getProperty("teen"));
-                return result.toString();
-            }
-
-            if (number < 100) {
-                return getString(result, tens, ones);
-            }
-        return result.toString();
-    }
-
-    private String getString(StringBuilder result, int tens, int ones) {
-        if (properties.containsKey(tens + "0")) {
-            result.append(properties.getProperty(tens + "0"));
-            if (ones != 0) {
-                result.append(properties.getProperty("tens-after-delimiter"))
-                        .append(properties.getProperty(String.valueOf(ones)));
-
-            }
+        if (properties.containsKey(String.valueOf(number))) {
+            result.append(properties.getProperty(String.valueOf(number)));
             return result.toString();
         }
-        result.append(properties.getProperty(String.valueOf(tens)))
+
+        if (number == 0) {
+            result.append(properties.getProperty(String.valueOf(number)));
+        }
+
+        if (number >= 100) {
+            getHundreds(result, hundreds, secondnr, ones);
+        }
+
+        if (secondnr > 1) {
+            getTens(result, tens, teens, ones, secondnr);
+        }
+
+        if (secondnr == 1) {
+            getTeens(result, tens, ones);
+            return result.toString();
+        }
+
+        if (ones != 0) {
+            getOnes(result, ones);
+        }
+
+
+
+    return result.toString();
+    }
+
+    private void getHundreds(StringBuilder result, int hundreds, int secondnr, int ones) {
+
+        result.append(properties.getProperty(String.valueOf(hundreds)))
+                .append(properties.getProperty("hundred-before-delimiter"))
+                .append(properties.getProperty("hundred"));
+        if (secondnr != 0 || ones != 0) {
+            result.append(properties.getProperty("hundred-after-delimiter"));
+        }
+    }
+
+    private void getTens(StringBuilder result, int tens, int teens, int ones, int secondnr) {
+
+        if (properties.containsKey(String.valueOf(tens))) {
+            result.append(properties.getProperty(String.valueOf(tens)));
+            if (ones != 0) {
+                result.append(properties.getProperty("tens-after-delimiter"));
+            }
+            return;
+        }
+
+        if (properties.containsKey(String.valueOf(teens))) {
+            result.append(properties.getProperty(String.valueOf(teens)));
+            if (ones != 0) {
+                result.append(properties.getProperty("tens-after-delimiter"));
+            }
+            return;
+        }
+
+        result.append(properties.getProperty(String.valueOf(secondnr)))
                 .append(properties.getProperty("tens-suffix"));
         if (ones != 0) {
-            result.append(properties.getProperty("tens-after-delimiter"))
-                    .append(properties.getProperty(String.valueOf(ones)));
+            result.append(properties.getProperty("tens-after-delimiter"));
         }
-        return result.toString();
+    }
+
+    private void getTeens(StringBuilder result, int tens, int ones) {
+
+        if (properties.containsKey(String.valueOf(tens))) {
+            result.append(properties.getProperty(String.valueOf(tens)));
+            return;
+        }
+
+        result.append(properties.getProperty(String.valueOf(ones)))
+                .append(properties.getProperty("teen"));
+    }
+
+    private void getOnes(StringBuilder result, int ones) {
+
+        if (properties.containsKey(String.valueOf(ones))) {
+            result.append(properties.getProperty(String.valueOf(ones)));
+        }
+
     }
 }
+
+
+
