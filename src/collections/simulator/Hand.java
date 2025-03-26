@@ -28,15 +28,10 @@ public class Hand implements Iterable<Card>, Comparable<Hand> {
                 HandType.ONE_PAIR, this::isOnePair
         );
 
-        if (isStraightFlush(suitCount)) {
-            return HandType.STRAIGHT_FLUSH;
-        }
-        if (isFlush(suitCount)) {
-            return HandType.FLUSH;
-        }
-        if (isStraight()) {
-            return HandType.STRAIGHT;
-        }
+        if (isStraightFlush(suitCount)) { return HandType.STRAIGHT_FLUSH; }
+        if (isFullHouse(valueCount)) { return HandType.FULL_HOUSE; }
+        if (isFlush(suitCount)) { return HandType.FLUSH; }
+        if (isStraight()) { return HandType.STRAIGHT; }
 
         return handCheckers.entrySet().stream()
                 .filter(entry -> entry.getValue().test(valueCount))
@@ -101,6 +96,9 @@ public class Hand implements Iterable<Card>, Comparable<Hand> {
         return valueCount.containsValue(2);
     }
 
+    public boolean contains(Card card) {
+        return cards.stream().anyMatch(c -> c.getValue().equals(card.getValue()) && c.getSuit().equals(card.getSuit()));
+    }
 
     public boolean isEmpty() {
         return cards.isEmpty();
@@ -113,6 +111,6 @@ public class Hand implements Iterable<Card>, Comparable<Hand> {
 
     @Override
     public int compareTo(Hand other) {
-        return 0;
+        return this.getHandType().compareTo(other.getHandType());
     }
 }
