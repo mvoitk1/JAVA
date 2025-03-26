@@ -19,14 +19,29 @@ public class Hand implements Iterable<Card>, Comparable<Hand> {
         Map<Card.CardValue, Integer> valueCount = countValues();
         Map<Card.CardSuit, Integer> suitCount = countSuits();
 
-        if (isStraightFlush(suitCount)) return HandType.STRAIGHT_FLUSH;
-        if (isFourOfAKind(valueCount)) return HandType.FOUR_OF_A_KIND;
-        if (isFullHouse(valueCount)) return HandType.FULL_HOUSE;
-        if (isFlush(suitCount)) return HandType.FLUSH;
-        if (isStraight()) return HandType.STRAIGHT;
-        if (isTrips(valueCount)) return HandType.TRIPS;
-        if (isTwoPairs(valueCount)) return HandType.TWO_PAIRS;
-        if (isOnePair(valueCount)) return HandType.ONE_PAIR;
+        if (isStraightFlush(suitCount)) {
+            return HandType.STRAIGHT_FLUSH;
+        }
+        if (isFourOfAKind(valueCount)) {
+            return HandType.FOUR_OF_A_KIND;
+        }
+        if (isFullHouse(valueCount)) {
+            return HandType.FULL_HOUSE;
+        }
+        if (isFlush(suitCount)) {
+            return HandType.FLUSH; }
+        if (isStraight()) {
+            return HandType.STRAIGHT;
+        }
+        if (isTrips(valueCount)) {
+            return HandType.TRIPS;
+        }
+        if (isTwoPairs(valueCount)) {
+            return HandType.TWO_PAIRS;
+        }
+        if (isOnePair(valueCount)) {
+            return HandType.ONE_PAIR;
+        }
 
         return HandType.HIGH_CARD;
     }
@@ -82,7 +97,7 @@ public class Hand implements Iterable<Card>, Comparable<Hand> {
     private boolean isTwoPairs(Map<Card.CardValue, Integer> valueCount) {
         int pairCount = 0;
         for (int count : valueCount.values()) {
-            if (count == 2) pairCount++;
+            if (count == 2) { pairCount++; }
         }
         return pairCount == 2;
     }
@@ -91,10 +106,6 @@ public class Hand implements Iterable<Card>, Comparable<Hand> {
         return valueCount.containsValue(2);
     }
 
-
-    public boolean contains(Card card) {
-        return cards.contains(card);
-    }
 
     public boolean isEmpty() {
         return cards.isEmpty();
