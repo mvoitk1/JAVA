@@ -89,11 +89,15 @@ public class Hand implements Iterable<Card>, Comparable<Hand> {
     }
 
     private boolean isTwoPairs(Map<Card.CardValue, Integer> valueCount) {
-        return valueCount.values().stream().filter(count -> count == 2).count() == 2;
+        return valueCount.values().stream()
+                .filter(count -> count == 2)
+                .count() == 2;
     }
 
     private boolean isOnePair(Map<Card.CardValue, Integer> valueCount) {
-        return valueCount.containsValue(2);
+        return valueCount.values().stream()
+                .filter(count -> count == 2)
+                .count() == 1;
     }
 
     public boolean contains(Card card) {
