@@ -1,6 +1,7 @@
 package collections.simulator;
 
 import java.util.*;
+import java.util.function.Supplier;
 
 
 public class Hand implements Iterable<Card>, Comparable<Hand> {
@@ -20,14 +21,30 @@ public class Hand implements Iterable<Card>, Comparable<Hand> {
         Map<Card.CardValue, Integer> valueCount = countValues();
         Map<Card.CardSuit, Integer> suitCount = countSuits();
 
-        if (isStraightFlush(suitCount)) { return HandType.STRAIGHT_FLUSH; }
-        if (isFourOfAKind(valueCount)) { return HandType.FOUR_OF_A_KIND; }
-        if (isFullHouse(valueCount)) { return HandType.FULL_HOUSE; }
-        if (isFlush(suitCount)) { return HandType.FLUSH; }
-        if (isStraight()) { return HandType.STRAIGHT; }
-        if (isTrips(valueCount)) { return HandType.TRIPS; }
-        if (isTwoPairs(valueCount)) { return HandType.TWO_PAIRS; }
-        if (isOnePair(valueCount)) { return HandType.ONE_PAIR; }
+        HandTypeChecker[] checkers = {
+                new HandTypeChecker(HandType.STRAIGHT_FLUSH,
+                        () -> isStraightFlush(suitCount)),
+                new HandTypeChecker(HandType.FOUR_OF_A_KIND,
+                        () -> isFourOfAKind(valueCount)),
+                new HandTypeChecker(HandType.FULL_HOUSE,
+                        () -> isFullHouse(valueCount)),
+                new HandTypeChecker(HandType.FLUSH,
+                        () -> isFlush(suitCount)),
+                new HandTypeChecker(HandType.STRAIGHT,
+                        this::isStraight),
+                new HandTypeChecker(HandType.TRIPS,
+                        () -> isTrips(valueCount)),
+                new HandTypeChecker(HandType.TWO_PAIRS,
+                        () -> isTwoPairs(valueCount)),
+                new HandTypeChecker(HandType.ONE_PAIR,
+                        () -> isOnePair(valueCount))
+        };
+
+        for (HandTypeChecker checker : checkers) {
+            if (checker.test()) {
+                return checker.getHandType();
+            }
+        }
 
         return HandType.HIGH_CARD;
     }
@@ -53,7 +70,7 @@ public class Hand implements Iterable<Card>, Comparable<Hand> {
     }
 
     private boolean isStraight() {
-        List<Integer> sortedValues = cards.stream().map(card -> card.getValue().ordinal()).sorted().toList();
+        List<Integer> sortedValues = cards.stream().map(card -> card.getValue().ordinal()).sorted().distinct().toList();
 
         for (int i = 0; i <= sortedValues.size() - 5; i++) {
             if (sortedValues.get(i + 4) - sortedValues.get(i) == 4) {
@@ -108,5 +125,24 @@ public class Hand implements Iterable<Card>, Comparable<Hand> {
     @Override
     public int compareTo(Hand other) {
         return this.getHandType().compareTo(other.getHandType());
+    }
+
+
+    private static class HandTypeChecker {
+        private final HandType handType;
+        private final Supplier<Boolean> check;
+
+        public HandTypeChecker(HandType handType, Supplier<Boolean> check) {
+            this.handType = handType;
+            this.check = check;
+        }
+
+        public boolean test() {
+            return check.get();
+        }
+
+        public HandType getHandType() {
+            return handType;
+        }
     }
 }
