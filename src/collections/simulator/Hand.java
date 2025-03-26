@@ -15,58 +15,79 @@ public class Hand implements Iterable<Card>, Comparable<Hand> {
         return cards.toString();
     }
     public HandType getHandType() {
-        Map<Card.CardValue, Integer> valueCount = new HashMap<>();
-        Map<Card.CardSuit, Integer> suitCount = new HashMap<>();
+        Map<Card.CardValue, Integer> valueCount = countValues();
+        Map<Card.CardSuit, Integer> suitCount = countSuits();
 
-        for (Card card : cards) {
-            valueCount.put(card.getValue(), valueCount.getOrDefault(card.getValue(), 0) + 1);
-            suitCount.put(card.getSuit(), suitCount.getOrDefault(card.getSuit(), 0) + 1);
-        }
-
-        boolean flush = false;
-        for (int count : suitCount.values()) {
-            if (count >= 5) {
-                flush = true;
-                break;
-            }
-        }
-
-        List<Integer> sortedValues = new ArrayList<>();
-        for (Card card : cards) {
-            sortedValues.add(card.getValue().ordinal());
-        }
-        Collections.sort(sortedValues);
-
-        boolean straight = false;
-        for (int i = 0; i <= sortedValues.size() - 5; i++) {
-            if (sortedValues.get(i + 4) - sortedValues.get(i) == 4) {
-                straight = true;
-                break;
-            }
-        }
-
-        if (sortedValues.containsAll(List.of(0, 1, 2, 3, 12))) {
-            straight = true;
-        }
-
-        if (flush && straight) return HandType.STRAIGHT_FLUSH;
-        if (valueCount.containsValue(4)) return HandType.FOUR_OF_A_KIND;
-        if (valueCount.containsValue(3) && valueCount.containsValue(2)) return HandType.FULL_HOUSE;
-        if (flush) return HandType.FLUSH;
-        if (straight) return HandType.STRAIGHT;
-        if (valueCount.containsValue(3)) return HandType.TRIPS;
-
-        int pairCount = 0;
-        for (int count : valueCount.values()) {
-            if (count == 2) {
-                pairCount++;
-            }
-        }
-
-        if (pairCount == 2) return HandType.TWO_PAIRS;
-        if (pairCount == 1) return HandType.ONE_PAIR;
+        if (isStraightFlush(suitCount)) { return HandType.STRAIGHT_FLUSH; }
+        if (isFourOfAKind(valueCount)) { return HandType.FOUR_OF_A_KIND; }
+        if (isFullHouse(valueCount)) { return HandType.FULL_HOUSE; }
+        if (isFlush(suitCount)) { return HandType.FLUSH; }
+        if (isStraight()) { return HandType.STRAIGHT; }
+        if (isTrips(valueCount)) { return HandType.TRIPS; }
+        if (isTwoPairs(valueCount)) { return HandType.TWO_PAIRS; }
+        if (isOnePair(valueCount)) { return HandType.ONE_PAIR; }
 
         return HandType.HIGH_CARD;
+    }
+
+    private Map<Card.CardValue, Integer> countValues() {
+        Map<Card.CardValue, Integer> valueCount = new HashMap<>();
+        for (Card card : cards) {
+            valueCount.put(card.getValue(), valueCount.getOrDefault(card.getValue(), 0) + 1);
+        }
+        return valueCount;
+    }
+
+    private Map<Card.CardSuit, Integer> countSuits() {
+        Map<Card.CardSuit, Integer> suitCount = new HashMap<>();
+        for (Card card : cards) {
+            suitCount.put(card.getSuit(), suitCount.getOrDefault(card.getSuit(), 0) + 1);
+        }
+        return suitCount;
+    }
+
+    private boolean isFlush(Map<Card.CardSuit, Integer> suitCount) {
+        return suitCount.values().stream().anyMatch(count -> count >= 5);
+    }
+
+    private boolean isStraight() {
+        List<Integer> sortedValues = cards.stream().map(card -> card.getValue().ordinal()).sorted().toList();
+
+        for (int i = 0; i <= sortedValues.size() - 5; i++) {
+            if (sortedValues.get(i + 4) - sortedValues.get(i) == 4) {
+                return true;
+            }
+        }
+
+        return new HashSet<>(sortedValues).containsAll(List.of(0, 1, 2, 3, 12));
+    }
+
+    private boolean isStraightFlush(Map<Card.CardSuit, Integer> suitCount) {
+        return isFlush(suitCount) && isStraight();
+    }
+
+    private boolean isFourOfAKind(Map<Card.CardValue, Integer> valueCount) {
+        return valueCount.containsValue(4);
+    }
+
+    private boolean isFullHouse(Map<Card.CardValue, Integer> valueCount) {
+        return valueCount.containsValue(3) && valueCount.containsValue(2);
+    }
+
+    private boolean isTrips(Map<Card.CardValue, Integer> valueCount) {
+        return valueCount.containsValue(3);
+    }
+
+    private boolean isTwoPairs(Map<Card.CardValue, Integer> valueCount) {
+        int pairCount = 0;
+        for (int count : valueCount.values()) {
+            if (count == 2) { pairCount++; }
+        }
+        return pairCount == 2;
+    }
+
+    private boolean isOnePair(Map<Card.CardValue, Integer> valueCount) {
+        return valueCount.containsValue(2);
     }
 
     public boolean contains(Card card) {
@@ -86,5 +107,4 @@ public class Hand implements Iterable<Card>, Comparable<Hand> {
     public int compareTo(Hand other) {
         return this.getHandType().compareTo(other.getHandType());
     }
-
 }
