@@ -60,7 +60,7 @@ public class Hand implements Iterable<Card>, Comparable<Hand> {
             }
         }
 
-        return sortedValues.containsAll(List.of(0, 1, 2, 3, 12));
+        return new HashSet<>(sortedValues).containsAll(List.of(0, 1, 2, 3, 12));
     }
 
     private boolean isStraightFlush(Map<Card.CardSuit, Integer> suitCount) {
