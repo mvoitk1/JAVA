@@ -1,7 +1,7 @@
 package collections.simulator;
 
 import java.util.*;
-import java.util.function.Predicate;
+
 
 public class Hand implements Iterable<Card>, Comparable<Hand> {
 
@@ -20,24 +20,16 @@ public class Hand implements Iterable<Card>, Comparable<Hand> {
         Map<Card.CardValue, Integer> valueCount = countValues();
         Map<Card.CardSuit, Integer> suitCount = countSuits();
 
-        Map<HandType, Predicate<Map<Card.CardValue, Integer>>> handCheckers = Map.of(
-                HandType.FOUR_OF_A_KIND, this::isFourOfAKind,
-                HandType.FULL_HOUSE, this::isFullHouse,
-                HandType.TRIPS, this::isTrips,
-                HandType.TWO_PAIRS, this::isTwoPairs,
-                HandType.ONE_PAIR, this::isOnePair
-        );
-
         if (isStraightFlush(suitCount)) { return HandType.STRAIGHT_FLUSH; }
+        if (isFourOfAKind(valueCount)) { return HandType.FOUR_OF_A_KIND; }
         if (isFullHouse(valueCount)) { return HandType.FULL_HOUSE; }
         if (isFlush(suitCount)) { return HandType.FLUSH; }
         if (isStraight()) { return HandType.STRAIGHT; }
+        if (isTrips(valueCount)) { return HandType.TRIPS; }
+        if (isTwoPairs(valueCount)) { return HandType.TWO_PAIRS; }
+        if (isOnePair(valueCount)) { return HandType.ONE_PAIR; }
 
-        return handCheckers.entrySet().stream()
-                .filter(entry -> entry.getValue().test(valueCount))
-                .map(Map.Entry::getKey)
-                .findFirst()
-                .orElse(HandType.HIGH_CARD);
+        return HandType.HIGH_CARD;
     }
 
     private Map<Card.CardValue, Integer> countValues() {
