@@ -1,6 +1,7 @@
 package collections.simulator;
 
 import java.util.*;
+import java.util.function.Supplier;
 import java.util.stream.Collectors;
 
 public class Hand implements Iterable<Card>, Comparable<Hand> {
@@ -17,31 +18,22 @@ public class Hand implements Iterable<Card>, Comparable<Hand> {
     }
 
     public HandType getHandType() {
-        if (isStraightFlush()) {
-            return HandType.STRAIGHT_FLUSH;
-        }
-        if (isFourOfAKind()) {
-            return HandType.FOUR_OF_A_KIND;
-        }
-        if (isFullHouse()) {
-            return HandType.FULL_HOUSE;
-        }
-        if (isFlushOnly()) {
-            return HandType.FLUSH;
-        }
-        if (isStraightOnly()) {
-            return HandType.STRAIGHT;
-        }
-        if (isTripsOnly()) {
-            return HandType.TRIPS;
-        }
-        if (isTwoPairsOnly()) {
-            return HandType.TWO_PAIRS;
-        }
-        if (isOnePairOnly()) {
-            return HandType.ONE_PAIR;
-        }
-        return HandType.HIGH_CARD;
+        List<Map.Entry<HandType, Supplier<Boolean>>> checks = List.of(
+                Map.entry(HandType.STRAIGHT_FLUSH, this::isStraightFlush),
+                Map.entry(HandType.FOUR_OF_A_KIND, this::isFourOfAKind),
+                Map.entry(HandType.FULL_HOUSE, this::isFullHouse),
+                Map.entry(HandType.FLUSH, this::isFlushOnly),
+                Map.entry(HandType.STRAIGHT, this::isStraightOnly),
+                Map.entry(HandType.TRIPS, this::isTripsOnly),
+                Map.entry(HandType.TWO_PAIRS, this::isTwoPairsOnly),
+                Map.entry(HandType.ONE_PAIR, this::isOnePairOnly)
+        );
+
+        return checks.stream()
+                .filter(entry -> entry.getValue().get())
+                .map(Map.Entry::getKey)
+                .findFirst()
+                .orElse(HandType.HIGH_CARD);
     }
 
     private Map<Card.CardValue, Long> getValueCounts() {
