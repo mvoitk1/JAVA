@@ -13,9 +13,7 @@ public class Hand implements Iterable<Card>, Comparable<Hand> {
     }
 
     @Override
-    public String toString() {
-        return cards.toString();
-    }
+    public String toString() {return cards.toString();}
 
     public HandType getHandType() {
         List<Map.Entry<HandType, Supplier<Boolean>>> checks = List.of(
