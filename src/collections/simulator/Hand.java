@@ -17,14 +17,30 @@ public class Hand implements Iterable<Card>, Comparable<Hand> {
     }
 
     public HandType getHandType() {
-        if (isStraightFlush()) return HandType.STRAIGHT_FLUSH;
-        if (isFourOfAKind()) return HandType.FOUR_OF_A_KIND;
-        if (isFullHouse()) return HandType.FULL_HOUSE;
-        if (isFlush()) return HandType.FLUSH;
-        if (isStraight()) return HandType.STRAIGHT;
-        if (isTrips()) return HandType.TRIPS;
-        if (isTwoPairs()) return HandType.TWO_PAIRS;
-        if (isOnePair()) return HandType.ONE_PAIR;
+        if (isStraightFlush()) {
+            return HandType.STRAIGHT_FLUSH;
+        }
+        if (isFourOfAKind()) {
+            return HandType.FOUR_OF_A_KIND;
+        }
+        if (isFullHouse()) {
+            return HandType.FULL_HOUSE;
+        }
+        if (isFlush()) {
+            return HandType.FLUSH;
+        }
+        if (isStraight()) {
+            return HandType.STRAIGHT;
+        }
+        if (isTrips()) {
+            return HandType.TRIPS;
+        }
+        if (isTwoPairs()) {
+            return HandType.TWO_PAIRS;
+        }
+        if (isOnePair()) {
+            return HandType.ONE_PAIR;
+        }
         return HandType.HIGH_CARD;
     }
 
@@ -49,14 +65,12 @@ public class Hand implements Iterable<Card>, Comparable<Hand> {
                 .distinct()
                 .toList();
 
-        // Check for standard straight
         for (int i = 0; i <= sortedValues.size() - 5; i++) {
             if (sortedValues.get(i + 4) - sortedValues.get(i) == 4) {
                 return true;
             }
         }
 
-        // Check for Ace-low straight (A-2-3-4-5)
         return new HashSet<>(sortedValues).containsAll(List.of(0, 1, 2, 3, 12));
     }
 
