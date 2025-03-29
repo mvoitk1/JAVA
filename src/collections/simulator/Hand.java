@@ -26,19 +26,19 @@ public class Hand implements Iterable<Card>, Comparable<Hand> {
         if (isFullHouse()) {
             return HandType.FULL_HOUSE;
         }
-        if (isFlush()) {
+        if (isFlushOnly()) {
             return HandType.FLUSH;
         }
-        if (isStraight()) {
+        if (isStraightOnly()) {
             return HandType.STRAIGHT;
         }
-        if (isTrips()) {
+        if (isTripsOnly()) {
             return HandType.TRIPS;
         }
-        if (isTwoPairs()) {
+        if (isTwoPairsOnly()) {
             return HandType.TWO_PAIRS;
         }
-        if (isOnePair()) {
+        if (isOnePairOnly()) {
             return HandType.ONE_PAIR;
         }
         return HandType.HIGH_CARD;
@@ -54,11 +54,11 @@ public class Hand implements Iterable<Card>, Comparable<Hand> {
                 .collect(Collectors.groupingBy(Card::getSuit, Collectors.counting()));
     }
 
-    private boolean isFlush() {
+    private boolean isFlushOnly() {
         return getSuitCounts().values().stream().anyMatch(count -> count >= 5);
     }
 
-    private boolean isStraight() {
+    private boolean isStraightOnly() {
         List<Integer> sortedValues = cards.stream()
                 .map(card -> card.getValue().ordinal())
                 .sorted()
@@ -75,7 +75,7 @@ public class Hand implements Iterable<Card>, Comparable<Hand> {
     }
 
     private boolean isStraightFlush() {
-        return isFlush() && isStraight();
+        return isFlushOnly() && isStraightOnly();
     }
 
     private boolean isFourOfAKind() {
@@ -87,18 +87,21 @@ public class Hand implements Iterable<Card>, Comparable<Hand> {
         return valueCounts.containsValue(3L) && valueCounts.containsValue(2L);
     }
 
-    private boolean isTrips() {
-        return getValueCounts().containsValue(3L);
+    private boolean isTripsOnly() {
+        Map<Card.CardValue, Long> valueCounts = getValueCounts();
+        return valueCounts.containsValue(3L) && !valueCounts.containsValue(2L);
     }
 
-    private boolean isTwoPairs() {
+    private boolean isTwoPairsOnly() {
         return getValueCounts().values().stream()
                 .filter(count -> count == 2)
                 .count() == 2;
     }
 
-    private boolean isOnePair() {
-        return getValueCounts().containsValue(2L);
+    private boolean isOnePairOnly() {
+        Map<Card.CardValue, Long> valueCounts = getValueCounts();
+        return valueCounts.containsValue(2L)
+                && valueCounts.values().stream().filter(v -> v == 2L).count() == 1;
     }
 
     public boolean contains(Card card) {
