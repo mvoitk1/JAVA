@@ -45,7 +45,7 @@ public class ShoppingCart<T extends CartItem> {
         return total;
     }
 
-    public List<CartEntry<T>> getContents() {
+    public List<CartEntry> getContents() {
         return new ArrayList<>(entries.values());
     }
 

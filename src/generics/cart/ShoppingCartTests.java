@@ -63,7 +63,7 @@ public class ShoppingCartTests {
         cart.add(new Service("s1", 3));
         cart.add(new Service("s2", 2));
 
-        List<CartEntry<Service>> contents = cart.getContents();
+        List<CartEntry> contents = cart.getContents();
 
         assertThat(contents.size()).isEqualTo(2);
         assertThat(contents.getFirst().item.id()).isEqualTo("s1");
