@@ -48,7 +48,6 @@ public class ShoppingCart<T extends CartItem> {
     public List<CartEntry<T>> getContents() {
         return new ArrayList<>(entries.values());
     }
-    // a
 
     public void increaseQuantity(String id) {
         if (entries.containsKey(id)) {
