@@ -1,11 +1,10 @@
 package generics.cart;
 
-public class CartEntry<T> {
-
-    public final CartItem item;
+public class CartEntry<T extends CartItem> {
+    public final T item;
     public Integer quantity;
 
-    public CartEntry(CartItem item, Integer quantity) {
+    public CartEntry(T item, Integer quantity) {
         this.item = item;
         this.quantity = quantity;
     }
@@ -16,7 +15,7 @@ public class CartEntry<T> {
                 item.id(), item.price(), quantity);
     }
 
-    public CartItem getItem() {
+    public T getItem() {
         return item;
     }
 
