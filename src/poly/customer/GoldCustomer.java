@@ -18,14 +18,4 @@ public final class GoldCustomer extends AbstractCustomer {
         return "GOLD;" + id + ";" + name + ";" + bonusPoints;
     }
 
-    @Override
-    public boolean equals(Object obj) {
-        return super.equals(obj);
-    }
-
-    @Override
-    public int hashCode() {
-        return super.hashCode();
-    }
-
 }

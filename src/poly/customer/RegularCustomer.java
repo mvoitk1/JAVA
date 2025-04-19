@@ -26,15 +26,4 @@ public final class RegularCustomer extends AbstractCustomer {
     public String asString() {
         return "REGULAR;" + id + ";" + name + ";" + bonusPoints + ";" + lastOrderDate;
     }
-
-    @Override
-    public boolean equals(Object obj) {
-        return super.equals(obj);
-    }
-
-    @Override
-    public int hashCode() {
-        return super.hashCode();
-    }
-
 }
