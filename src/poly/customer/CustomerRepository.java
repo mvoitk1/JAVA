@@ -27,7 +27,7 @@ public class CustomerRepository {
                     case "GOLD" -> customers.add(new GoldCustomer(parts[1], parts[2], Integer.parseInt(parts[3])));
                     case "REGULAR" -> customers.add(new RegularCustomer(parts[1], parts[2], Integer.parseInt(parts[3]), LocalDate.parse(parts[4])));
                     default -> throw new RuntimeException("Unknown customer type: " + parts[0]);
-                }
+                }//asd
             }
         } catch (IOException e) {
             throw new RuntimeException("Error reading file", e);
