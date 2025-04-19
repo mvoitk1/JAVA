@@ -14,12 +14,11 @@ public final class RegularCustomer extends AbstractCustomer {
     @Override
     public void collectBonusPointsFrom(Order order) {
         if (order.total() >= 100) {
-            boolean recentOrder = lastOrderDate != null &&
-                    lastOrderDate.plusMonths(1).isAfter(order.date());
-            double multiplier = recentOrder ? 1.5 : 1.0;
-            this.bonusPoints += (int)(order.total() * multiplier);
+            boolean recent = lastOrderDate != null && lastOrderDate.plusMonths(1).isAfter(order.date());
+            double multiplier = recent ? 1.5 : 1.0;
+            this.bonusPoints += Math.toIntExact(Math.round(order.total() * multiplier));
         }
-        this.lastOrderDate = order.date();
+        lastOrderDate = order.date();
     }
 
     @Override
