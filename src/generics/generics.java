@@ -10,7 +10,7 @@
 //
 //Funktsioonis
 //
-//        Klassis
+//       Klassis
 //
 //Konstruktoris
 //

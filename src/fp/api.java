@@ -19,7 +19,7 @@
 //
 //long numbersHigherThanFive = Stream.of(7, 2, 3, 5, 6)
 //        .filter(n -> n > 5)
-//        .count();
+//       .count();
 //        System.out.println(numbersHigherThanFive); // 2
 //.map() rakendab etteantud funktsiooni igale elemendile. Vaata ka mapToInt(), mapToLong() ja mapToDouble()
 //

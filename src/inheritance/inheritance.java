@@ -41,7 +41,7 @@
 // Selleks defineeritakse sama nimega meetod, mille sisu erineb pisut ülemklassi samanimelise funktsiooni koodist.
 //
 //Täpsemalt on võimalik selle kohta lugeda OOP Override ja Overload teema juures:
-// https://javadoc.pages.taltech.ee/oop/oop-override-vs-overload.html
+// https://javadoc.pages.taltech.ee/oop/oop-override-vs-overload.htm
 //
 //Konstruktorid
 //Uut alamklassi objekti luues kutsutakse kõigepealt alati välja ülemklassi konstruktor. Juhul kui ülemklassis on ainult
