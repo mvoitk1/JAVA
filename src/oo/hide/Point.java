@@ -1,5 +1,7 @@
 package oo.hide;
 
+import java.util.Objects;
+
 public class Point {
 
     public final int x;
@@ -25,6 +27,6 @@ public class Point {
 
     @Override
     public int hashCode() {
-        return 0; // no need to change this
+        return Objects.hash(x, y);
     }
 }

@@ -18,6 +18,8 @@ public class BadTryCatchTest {
 
         assertFalse(Code.containsSingleLetters(null));
 
+        assertTrue(Code.containsSingleLetters("a"));
+
         assertFalse(Code.containsSingleLetters(""));
     }
 

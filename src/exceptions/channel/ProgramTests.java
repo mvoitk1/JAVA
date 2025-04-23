@@ -22,7 +22,7 @@ public class ProgramTests {
 
         program.run(7); // 7 is arbitrary value
 
-        // Should print: ### Error: Constant is missing ###
+        // Should print:
     }
 
     @Test
@@ -32,7 +32,7 @@ public class ProgramTests {
         // simulate error condition
         program.provider.makeItThrowCorruptConfigurationException();
 
-        program.run(7); // 7 is arbitrary value
+        program.  run(7); // 7 is arbitrary value
 
         // Should print: ### Error: Configuration file is corrupt ###
     }

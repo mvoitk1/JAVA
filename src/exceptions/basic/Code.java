@@ -1,14 +1,24 @@
 package exceptions.basic;
 
+import java.io.IOException;
+
 public class Code {
 
     public String readDataFrom(FakeFile file) {
-        throw new RuntimeException("not implemented yet");
+        try {
+            file.open();
+            return file.read();
+        } catch (IOException e) {
+            return "some default value";
+        } finally {
+            file.close();
+        }
     }
+
 
     public static Integer minimumElement(int[] integers) {
         if (integers == null || integers.length == 0) {
-            return null;
+            throw new IllegalArgumentException("The given integer array is empty");
         }
 
         int minimumElement = integers[0];
@@ -23,21 +33,23 @@ public class Code {
     }
 
     public static boolean containsSingleLetters(String s) {
-
-        int index = 0;
-
-        try {
-            while (index < s.length()) {
-                if (s.charAt(index) == s.charAt(index + 1)) {
-                    return false;
-                }
-
-                index++;
-            }
-        } catch (Exception e) {
+        if (s == null || s.isEmpty()) {
+            return false;
+        }
+        if (s.length() == 1) {
             return true;
         }
 
+        int index = 0;
+
+        while (index < s.length() - 1) {
+            if (s.charAt(index) == s.charAt(index + 1)) {
+                return false;
+            }
+
+            index++;
+        }
+
         return true;
-    }
+}
 }

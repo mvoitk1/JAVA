@@ -35,6 +35,8 @@ public class NumberConverter {
 
         StringBuilder result = new StringBuilder();
 
+        int thousand = number / 1000;
+        int thousands = number / 1000;
         int hundreds = number / 100;
         int tens = number % 100;
         int teens = number % 100 / 10 * 10;
@@ -49,8 +51,12 @@ public class NumberConverter {
         if (number == 0) {
             result.append(properties.getProperty(String.valueOf(number)));
         }
+        if (number >= 1000) {
+            getThousand(result, thousand, thousands);
+            number /= 100;
+        }
 
-        if (number >= 100) {
+        if (number >= 100 && number <= 999) {
             getHundreds(result, hundreds, secondnr, ones);
         }
 
@@ -122,6 +128,19 @@ public class NumberConverter {
 
         if (properties.containsKey(String.valueOf(ones))) {
             result.append(properties.getProperty(String.valueOf(ones)));
+        }
+    }
+
+    private void getThousand(StringBuilder result, int thousand, int thousands) {
+
+        if (thousands >= 10) {
+            result.append(properties.getProperty("thousand-before-delimiter"));
+        }
+
+        if (properties.containsKey(String.valueOf(thousand))) {
+                    result.append(properties.getProperty(String.valueOf(thousand)))
+                    .append(properties.getProperty("thousand-after-delimiter"))
+                    .append(properties.getProperty("thousand"));
         }
 
     }

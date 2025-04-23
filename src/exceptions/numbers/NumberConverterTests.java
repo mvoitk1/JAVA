@@ -11,6 +11,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import static org.assertj.core.api.Assertions.as;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -44,9 +45,21 @@ public class NumberConverterTests {
     public void canConvertNumbersToEnglish() {
         NumberConverter converter = new NumberConverter("en");
 
+        System.out.println((110 % 100) / 10);
+        System.out.println(110 % 100);
+        System.out.println(110 % 10);
+        System.out.println(5000000 / 1000);
+        System.out.println(500000);
+
         assertThat(converter.numberInWords(0)).isEqualTo("zero");
 
+        assertThat(converter.numberInWords(100)).isEqualTo("one hundred");
+
+        //assertThat(converter.numberInWords(201)).isEqualTo("two hundred one");
+
         assertThat(converter.numberInWords(1)).isEqualTo("one");
+
+        assertThat(converter.numberInWords(60)).isEqualTo("sixty");
 
         assertThat(converter.numberInWords(13)).isEqualTo("thirteen");
 
@@ -63,21 +76,21 @@ public class NumberConverterTests {
 
     @Test
     public void canConvertNumbersUpTo130ToEnglish() {
-        assertCanConvertNumbersUpTo(130, "en");
+        assertCanConvertNumbersUpTo("en");
     }
 
     @Test
     public void canConvertNumbersUpTo130ToEstonian() {
-         assertCanConvertNumbersUpTo(130, "et");
+         assertCanConvertNumbersUpTo("et");
     }
 
     @Test
     public void canConvertNumbersUpTo130ToCustomLanguage() {
-        assertCanConvertNumbersUpTo(130, "cu");
+        assertCanConvertNumbersUpTo("cu");
     }
 
-    private void assertCanConvertNumbersUpTo(int upperBound, String lang) {
-        for (int i = 0; i <= upperBound; i++) {
+    private void assertCanConvertNumbersUpTo(String lang) {
+        for (int i = 0; i <= 130; i++) {
             String numberInWords = new NumberConverter(lang).numberInWords(i);
 
             assertThat(numberInWords).isEqualTo(getExpected(lang, i));
@@ -116,8 +129,23 @@ public class NumberConverterTests {
 
     @Test
     public void tester() {
-        NumberConverter converter = new NumberConverter("en");
+        NumberConverter converter = new NumberConverter("et");
         System.out.println(converter);
+    }
+
+    @Test
+    public void canConvertToEstonian() {
+        NumberConverter converter = new NumberConverter("et");
+
+        assertThat(converter.numberInWords(0)).isEqualTo("null");
+
+        assertThat(converter.numberInWords(999)).isEqualTo("üheksasada üheksakümmend üheksa");
+
+        assertThat(converter.numberInWords(1000)).isEqualTo("üks tuhat");
+
+        assertThat(converter.numberInWords(1099)).isEqualTo("üks tuhat ükssada");
+
+        assertThat(converter.numberInWords(1100000)).isEqualTo("üks tuhat ükssada");
     }
 
 }

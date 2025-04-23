@@ -1,11 +1,26 @@
 package exceptions.channel;
 
+import java.io.IOException;
+
 public class Program {
 
     /* default */ ConstantProvider provider = new ConstantProvider();
 
     public void run(int input) {
-        double result = calculate(input);
+        double result;
+        try {
+            result = calculate(input);
+        } catch (MissingConstantException e) {
+            present(formatError("Constant is missing"));
+            return;
+        }
+        catch (CorruptConfigurationException e) {
+            present(formatError("Configuration file is corrupt"));
+            return;
+        } catch (IOException e) {
+            present(formatError("can't find configuration file"));
+            return;
+        }
 
         String formatted = format(String.valueOf(result));
 
@@ -13,11 +28,11 @@ public class Program {
 
     }
 
-    private double calculate(int input) {
+    private double calculate(int input) throws IOException {
         // an arbitrary calculation that uses some
         // data from external source
 
-        return (input + 42) * provider.getMultiplier();
+        return (input + 42) * provider.getMultiplier2();
     }
 
     private String format(String data) {

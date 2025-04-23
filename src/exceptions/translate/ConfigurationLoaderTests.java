@@ -6,7 +6,7 @@ public class ConfigurationLoaderTests {
 
     @Test
     public void exceptionTranslationExample() throws Exception {
-        String configPath = "./";
+        String configPath = "./ ";
 
         new ConfigurationLoader().readConfiguration(configPath);
     }
