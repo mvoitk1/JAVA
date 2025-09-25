@@ -6,18 +6,16 @@ public class ColorSort {
         int redCount = 0;
         int greenCount = 0;
         int blueCount = 0;
-
+        
+        // collect different colored balls counts
         for (Color color : balls) {
             switch (color) {
                 case red:
                     redCount++;
-                    break;
                 case green:
                     greenCount++;
-                    break;
                 case blue:
                     blueCount++;
-                    break;
             }
         }
 
