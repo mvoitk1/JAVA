@@ -1,0 +1,11 @@
+/target
+/out
+*.class
+*.jar
+/.idea/*
+
+!/.idea/misc.xml
+!/.idea/icd0019exceptions.iml
+!/.idea/modules.xml
+
+!/lib/*
