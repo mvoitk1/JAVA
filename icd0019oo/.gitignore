@@ -1,0 +1,10 @@
+/target
+/out
+*.class
+*.jar
+/.idea/*
+!/.idea/misc.xml
+!/.idea/icd0019oo.iml
+!/.idea/modules.xml
+!/lib/assertj-core-3.27.3.jar
+!/lib/junit-platform-console-standalone-1.11.4.jar
